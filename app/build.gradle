@@ -14,8 +14,8 @@ android {
         applicationId 'ru.tubetv.app'
         minSdk 23
         targetSdk 35
-        versionCode 36
-        versionName '0.7.8'
+        versionCode 37
+        versionName '0.7.9'
         testInstrumentationRunner 'ru.tubetv.app.PeerTubeFallbackInstrumentation'
         resourceConfigurations += ['ru']
     }
