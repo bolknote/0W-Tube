@@ -383,12 +383,13 @@ final class StreamResolver {
         }
         String stream;
         String mime;
-        if (audioOnly && dash != null && hasDashAudio(dash, "https://vkvideo.ru/", null)) {
+        // VK CDN links may reject a probe made with a different playback client.
+        if (audioOnly && dash != null && hasDashAudio(dash, "https://vkvideo.ru/", VkWebClient.USER_AGENT)) {
             stream = dash;
             mime = "application/dash+xml";
         } else if (hls != null) {
             String separateAudio = audioOnly ? findHlsAudioRendition(hls,
-                    "https://vkvideo.ru/", null) : null;
+                    "https://vkvideo.ru/", VkWebClient.USER_AGENT) : null;
             stream = separateAudio != null ? separateAudio : hls;
             mime = "application/x-mpegURL";
         } else if (fallback == null && dash != null) {
@@ -681,8 +682,7 @@ final class StreamResolver {
         connection.setRequestProperty("Accept", "application/json,*/*");
         connection.setRequestProperty("Referer", "https://vk.com/al_video.php");
         connection.setRequestProperty("X-Requested-With", "XMLHttpRequest");
-        connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                + "AppleWebKit/537.36 Chrome/150.0.0.0 Safari/537.36");
+        connection.setRequestProperty("User-Agent", VkWebClient.USER_AGENT);
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
         connection.setFixedLengthStreamingMode(bytes.length);
         try {
